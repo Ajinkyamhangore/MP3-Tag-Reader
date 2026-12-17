@@ -17,10 +17,10 @@ What happens when a new song title needs more space than the old one? Writing ov
 
 ### One edit, measured
 
-The following comparison comes from editing a copy of the [included demo track](chal_chalo.mp3). The new title is five bytes longer. The audio stream produced the **same SHA-256 hash** before and after both edits.
+The following comparison comes from editing a copy of the [included demo track](Man_Udhan_Varyache_Song.mp3). The new title is three bytes shorter. The audio stream produced the **same SHA-256 hash** before and after both edits.
 
 ```diff
-- Title      : Chal Chalo
+- Title      : Man Udhan Varyache
 + Title      : Kolhapur Nights
 - Artist     : Demo Ensemble
 + Artist     : Ajinkya Mhangore
@@ -32,23 +32,25 @@ The following comparison comes from editing a copy of the [included demo track](
 
 Use Ubuntu or a VS Code terminal connected to Ubuntu through WSL. Download and extract the repository, then open the folder containing [Main.c](Main.c).
 
-If GCC is missing, install the build tools once with `sudo apt update && sudo apt install build-essential`.
+If GCC or Make is missing, install the build tools once with `sudo apt update && sudo apt install build-essential`.
 
 ```bash
 gcc *.c
 ./a.out
 ```
 
-With no arguments, the program opens `chal_chalo.mp3`, a short original practice melody with an embedded waveform image. The reader uses standard C file operations and the system's `iconv` for text conversion. No dedicated tag library is required.
+You can also run `make` to build `a.out` and `make clean` to remove it.
+
+With no arguments, the program opens `Man_Udhan_Varyache_Song.mp3`, a short original practice melody with an embedded waveform image. The reader uses standard C file operations and the system's `iconv` for text conversion. No dedicated tag library is required.
 
 <details>
 <summary><strong>See the actual terminal output</strong></summary>
 
 ```text
 MP3 TAG READER
-File       : chal_chalo.mp3
+File       : Man_Udhan_Varyache_Song.mp3
 Version    : ID3v2.3.0
-Title      : Chal Chalo
+Title      : Man Udhan Varyache
 Artist     : Demo Ensemble
 Album      : C Programming Lab
 Year       : 2026
@@ -66,13 +68,13 @@ Picture    : image/png | type 3 | 1053 bytes | embedded
 > Successful edits replace the selected file. Use a fresh copy for the demo and keep a backup of any personal recordings.
 
 ```bash
-cp chal_chalo.mp3 practice.mp3
+cp Man_Udhan_Varyache_Song.mp3 practice.mp3
 ./a.out -e -t "Kolhapur Nights" practice.mp3
 ./a.out -e -a "Ajinkya Mhangore" practice.mp3
 ./a.out -v practice.mp3
 ```
 
-Run `./a.out` again to confirm the original sample still displays **Chal Chalo**.
+Run `./a.out` again to confirm the original sample still displays **Man Udhan Varyache**.
 
 ## Commands
 
@@ -124,6 +126,7 @@ The `number()` function takes the bit width as an argument. The reader checks th
 
 | File | Where to look |
 |---|---|
+| [Makefile](Makefile) | Build with `make` and remove the executable with `make clean` |
 | [Main.c](Main.c) | Argument handling, help and dispatch |
 | [view.h](view.h) | Shared `Tag` and `Frame` structures |
 | [view.c](view.c) | `load_tag()`, `next_frame()`, text decoding and picture details |
@@ -139,7 +142,7 @@ The editor copies audio in **8 KiB blocks**. Memory use grows mainly with the ta
 After the two edits in [Quick start](#quick-start), run this optional check with FFmpeg installed. It hashes the first audio stream in each file without re-encoding it. A whole-file hash would also include the changed metadata.
 
 ```bash
-for f in chal_chalo.mp3 practice.mp3; do
+for f in Man_Udhan_Varyache_Song.mp3 practice.mp3; do
     ffmpeg -v error -i "$f" -map 0:a:0 -c copy -f hash -hash sha256 -
 done
 ```
